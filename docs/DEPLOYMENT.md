@@ -611,6 +611,7 @@ npm run icons
 
 - **Sources** — `assets/source/app-icon-background.svg` (gradient, with `__C1__`/`__C2__`/`__C3__` colour placeholders), `assets/source/app-icon-glyph.svg` (the speech-bubble symbol, `__SYMBOL__` fill), and `assets/source/app-icon-monochrome.svg` (Android 13+ silhouette).
 - **Generator** — `scripts/generate-icons.mjs` (uses `sharp` + `png-to-ico`; ICNS is built with macOS `sips`/`iconutil`, so regenerate `icon.icns` on macOS).
+- **Adaptive safe zone** — the Android adaptive foreground and monochrome layers are inset (`ADAPTIVE_GLYPH_SCALE = 0.85`) so the speech-bubble mark stays within the 66/108 dp launcher mask safe zone and is not cropped by circular masks.
 - **Outputs** — `icon.png` / `icon-dark.png` / `icon-tinted.png` (iOS light/dark/tinted), `android-icon-foreground/background/monochrome.png`, `splash-icon.png` / `splash-icon-dark.png`, `notification-icon.png`, `favicon.png` / `favicon.ico`, `icon.ico` (Windows), `icon.icns` (macOS), and the `tray-icon*` assets.
 - After changing icons, run `npm run prebuild` (or `npm run prebuild:clean`) so the generated `android/` and `ios/` projects pick up the new adaptive and AppIcon assets.
 - If the macOS Dock shows a stale icon after installing a new build, reset the icon cache (see Troubleshooting).

@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- App icon symbol: a single rounded speech bubble with a tail.
-       Centered on the 1024 canvas, bounding box stays inside the 660px adaptive safe zone.
-       __SYMBOL__ is substituted by scripts/generate-icons.mjs (white for tiles/adaptive
-       foreground, brand blue for the light splash, etc.). -->
+  <!-- App icon symbol: a single rounded speech bubble with a tail, centered on
+       the 1024 canvas. The Android adaptive layers inset this symbol to the mask
+       safe zone at generation time (see ADAPTIVE_GLYPH_SCALE in
+       scripts/generate-icons.mjs). __SYMBOL__ is substituted by
+       scripts/generate-icons.mjs (white for tiles/adaptive foreground, brand
+       blue for the light splash, etc.). -->
   <g fill="__SYMBOL__">
     <rect x="232" y="235" width="560" height="420" rx="112" ry="112" />
     <path d="M372 655 L500 655 L398 792 Z" />

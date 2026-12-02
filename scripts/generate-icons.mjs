@@ -10,6 +10,9 @@
  *   app-icon-background.svg  full-bleed gradient, with __C1__/__C2__/__C3__ color placeholders
  *   app-icon-glyph.svg       the speech-bubble symbol, with a __SYMBOL__ fill placeholder
  *   app-icon-monochrome.svg  the monochrome (Android 13+) silhouette
+ *
+ * The Android adaptive layers (foreground + monochrome) are additionally inset
+ * by ADAPTIVE_GLYPH_SCALE so the symbol survives circular launcher masks.
  */
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -27,6 +30,15 @@ const sourceDir = path.join(assetsDir, 'source');
 const CANVAS = 1024;
 const SYMBOL_WHITE = '#FFFFFF';
 const BRAND_BLUE = '#0A84FF';
+
+/**
+ * Inset applied to the Android adaptive-icon layers (foreground + monochrome).
+ * The mask safe zone is a circle of 66/108 dp, i.e. ≈0.611 × canvas (radius
+ * ≈313 px). The symbol's outermost points are the rounded top corners of the
+ * bubble at radius ≈348 px, so a scale of 0.85 brings them to ≈296 px — inside
+ * the safe zone with margin, so circular launcher masks no longer crop the mark.
+ */
+const ADAPTIVE_GLYPH_SCALE = 0.85;
 
 /** Gradient stops per tile variant: [top-left, mid, bottom-right]. */
 const BACKGROUNDS = {
@@ -62,6 +74,14 @@ function innerMarkup(svg, color) {
     .replace(/^[\s\S]*?<svg[^>]*>/, '')
     .replace(/<\/svg>\s*$/, '');
   return color ? body.replaceAll('__SYMBOL__', color) : body;
+}
+
+/** Wrap the outermost <g> of an SVG with a scale about the 1024-canvas centre. */
+function scaleAboutCenter(svg, scale) {
+  return svg.replace(
+    '<g ',
+    `<g transform="translate(512 512) scale(${scale}) translate(-512 -513.5)" `,
+  );
 }
 
 /** Background + symbol composited in SVG space (no raster compositing needed). */
@@ -192,11 +212,19 @@ async function main() {
   );
   await writePng(
     'android-icon-foreground.png',
-    await pngFromSvg(glyphSvg(SYMBOL_WHITE), CANVAS, { alpha: true }),
+    await pngFromSvg(
+      scaleAboutCenter(glyphSvg(SYMBOL_WHITE), ADAPTIVE_GLYPH_SCALE),
+      CANVAS,
+      { alpha: true },
+    ),
   );
   await writePng(
     'android-icon-monochrome.png',
-    await pngFromSvg(monochromeTemplate, CANVAS, { alpha: true }),
+    await pngFromSvg(
+      scaleAboutCenter(monochromeTemplate, ADAPTIVE_GLYPH_SCALE),
+      CANVAS,
+      { alpha: true },
+    ),
   );
 
   // Splash (transparent glyph; blue on light, white on dark).
