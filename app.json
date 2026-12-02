@@ -2,7 +2,7 @@
   "expo": {
     "name": "Easy Talk",
     "slug": "easy-talk",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,7 @@
         "dark": "./assets/icon-dark.png",
         "tinted": "./assets/icon-tinted.png"
       },
-      "buildNumber": "4",
+      "buildNumber": "5",
       "supportsTablet": true,
       "bundleIdentifier": "ru.easyoneweb.easytalk",
       "infoPlist": {
@@ -24,7 +24,7 @@
     },
     "android": {
       "package": "ru.easyoneweb.easytalk",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "backgroundColor": "#0A84FF",
         "foregroundImage": "./assets/android-icon-foreground.png",

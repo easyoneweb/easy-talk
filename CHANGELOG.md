@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.2] - 2026-12-02
+
+### Changed
+
+- Android release builds are now signed with a dedicated release keystore via an Expo config plugin (`plugins/withAndroidSigning.js`) that survives `expo prebuild`; the keystore and credentials are kept outside the repository.
+
 ## [1.2.1] - 2026-12-02
 
 ### Fixed
