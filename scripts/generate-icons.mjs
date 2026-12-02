@@ -152,13 +152,16 @@ async function buildIcns(name) {
         await pngFromSvg(tileSvg('light'), size, { alpha: false }),
       );
     }
-    spawnSync(
+    const result = spawnSync(
       'iconutil',
       ['-c', 'icns', iconset, '-o', path.join(assetsDir, name)],
       {
         stdio: 'inherit',
       },
     );
+    if (result.status !== 0) {
+      throw new Error(`iconutil failed with exit code ${result.status}`);
+    }
     written.push({ file: name, width: 1024, height: 1024, alpha: 'icns' });
   } finally {
     await rm(tmp, { recursive: true, force: true });
