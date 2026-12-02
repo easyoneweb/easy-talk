@@ -9,11 +9,14 @@ import {
   Text,
   useTheme,
 } from 'react-native-paper';
+import Constants from 'expo-constants';
 import { Avatar } from '@/components/common/Avatar';
 import { AdaptiveBackground } from '@/components/platform/AdaptiveBackground';
 import { useAuthStore } from '@/stores/authStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { spacing } from '@/theme/spacing';
+
+const APP_VERSION = Constants.expoConfig?.version ?? '—';
 
 export function SettingsScreen() {
   const theme = useTheme();
@@ -99,7 +102,7 @@ export function SettingsScreen() {
           <List.Subheader>About</List.Subheader>
           <List.Item
             title="Version"
-            description="1.0.0"
+            description={APP_VERSION}
             left={(props) => <List.Icon {...props} icon="information" />}
           />
         </List.Section>

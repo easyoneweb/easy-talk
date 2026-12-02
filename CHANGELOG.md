@@ -4,9 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
-
-## [1.1.0] - 2026-12-02
+## [1.2.0] - 2026-12-02
 
 ### Added
 
@@ -16,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Redesigned the application icon across iOS, Android, web, and desktop: a flat white speech-bubble mark on a brand-blue gradient, with iOS 18 light/dark/tinted variants and Android adaptive + monochrome layers.
 - Migrated the splash screen to the `expo-splash-screen` config plugin (light and dark variants).
+- The Settings → About version is now read from the app config (`expo-constants`) instead of a hardcoded string, so it always matches the released version.
 
 ### Fixed
 
@@ -23,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added the missing Windows desktop app icon (`assets/icon.ico`) and wired it into the Electron Forge packager and Squirrel installer.
 - Desktop tray now uses properly sized, platform-appropriate icons (macOS template image; Windows/Linux colour icon).
 - Android notifications now use the app's monochrome mark as the small icon with a brand accent colour.
+- Settings → About no longer displays a stale hardcoded version.
 
 ## [1.0.0] - 2026-03-19
 
