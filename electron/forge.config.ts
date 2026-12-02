@@ -30,8 +30,8 @@ const config: ForgeConfig = {
   makers: [
     new MakerSquirrel({
       name: 'easy-talk',
-      iconUrl: path.resolve(__dirname, '..', 'assets', 'favicon.ico'),
-      setupIcon: path.resolve(__dirname, '..', 'assets', 'favicon.ico'),
+      iconUrl: path.resolve(__dirname, '..', 'assets', 'icon.ico'),
+      setupIcon: path.resolve(__dirname, '..', 'assets', 'icon.ico'),
     }),
     new MakerDMG({
       format: 'ULFO',
@@ -42,12 +42,14 @@ const config: ForgeConfig = {
         homepage: 'https://github.com/easy-talk',
         name: 'easy-talk',
         productName: 'Easy Talk',
+        icon: path.resolve(__dirname, '..', 'assets', 'icon.png'),
       },
     }),
     new MakerRpm({
       options: {
         name: 'easy-talk',
         productName: 'Easy Talk',
+        icon: path.resolve(__dirname, '..', 'assets', 'icon.png'),
       },
     }),
   ],

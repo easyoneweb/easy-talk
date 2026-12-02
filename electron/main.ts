@@ -81,7 +81,10 @@ function createWindow(): void {
     minWidth: 800,
     minHeight: 600,
     title: 'Easy Talk',
-    icon: path.join(__dirname, '..', 'assets', 'icon.png'),
+    icon:
+      process.platform === 'win32'
+        ? path.join(__dirname, '..', 'assets', 'icon.ico')
+        : path.join(__dirname, '..', 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -113,10 +116,13 @@ function createWindow(): void {
 }
 
 function createTray(): void {
-  const iconPath = path.join(__dirname, '..', 'assets', 'icon.png');
-  const icon = nativeImage
-    .createFromPath(iconPath)
-    .resize({ width: 16, height: 16 });
+  // macOS shows a monochrome template image (auto-tinted by the OS); Windows and
+  // Linux use the full-colour tray icon. Both ship as 16px + @2x assets, and
+  // nativeImage picks the @2x file automatically on HiDPI displays.
+  const trayIconFile =
+    process.platform === 'darwin' ? 'tray-iconTemplate.png' : 'tray-icon.png';
+  const iconPath = path.join(__dirname, '..', 'assets', trayIconFile);
+  const icon = nativeImage.createFromPath(iconPath);
   tray = new Tray(icon);
   tray.setToolTip('Easy Talk');
 

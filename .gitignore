@@ -43,3 +43,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# developer decision logs (never commit)
+TEMP.md
+TEMP_*.md

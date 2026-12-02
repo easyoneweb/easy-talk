@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Android 13+ monochrome silhouette: same speech-bubble geometry, single flat color. -->
+  <g fill="#FFFFFF">
+    <rect x="232" y="235" width="560" height="420" rx="112" ry="112" />
+    <path d="M372 655 L500 655 L398 792 Z" />
+  </g>
+</svg>

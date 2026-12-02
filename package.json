@@ -1,6 +1,6 @@
 {
   "name": "easy-talk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "main": "index.ts",
   "scripts": {
     "start": "expo start --dev-client",
@@ -23,7 +23,8 @@
     "electron:dev": "concurrently \"expo start --web --port 8081\" \"wait-on http://localhost:8081 && tsc -p electron/tsconfig.json && electron dist-electron/main.js --dev\"",
     "electron:build": "npm run build:web && tsc -p electron/tsconfig.json && electron-forge make",
     "electron:package": "npm run build:web && tsc -p electron/tsconfig.json && electron-forge package",
-    "clean": "expo prebuild --clean && rm -rf android/build ios/build dist-electron"
+    "clean": "expo prebuild --clean && rm -rf android/build ios/build dist-electron",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@callstack/liquid-glass": "^0.7.0",
@@ -46,6 +47,7 @@
     "expo-image-picker": "~55.0.13",
     "expo-notifications": "~55.0.13",
     "expo-secure-store": "~55.0.9",
+    "expo-splash-screen": "~55.0.25",
     "expo-sqlite": "~55.0.11",
     "expo-status-bar": "~55.0.4",
     "expo-system-ui": "~55.0.10",
@@ -81,7 +83,9 @@
     "eslint-config-expo": "^55.0.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
+    "png-to-ico": "^3.0.2",
     "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
     "typescript": "~5.9.2",
     "wait-on": "^9.0.4"
   },

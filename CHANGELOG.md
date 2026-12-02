@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+## [1.1.0] - 2026-12-02
+
+### Added
+
+- Vector icon sources (`assets/source/app-icon-*.svg`) and a deterministic icon generator (`scripts/generate-icons.mjs`, run with `npm run icons`).
+
+### Changed
+
+- Redesigned the application icon across iOS, Android, web, and desktop: a flat white speech-bubble mark on a brand-blue gradient, with iOS 18 light/dark/tinted variants and Android adaptive + monochrome layers.
+- Migrated the splash screen to the `expo-splash-screen` config plugin (light and dark variants).
+
+### Fixed
+
+- Android adaptive icon now uses distinct, correctly-transparent foreground, background, and monochrome layers (previously a single opaque image was reused for all three).
+- Added the missing Windows desktop app icon (`assets/icon.ico`) and wired it into the Electron Forge packager and Squirrel installer.
+- Desktop tray now uses properly sized, platform-appropriate icons (macOS template image; Windows/Linux colour icon).
+- Android notifications now use the app's monochrome mark as the small icon with a brand accent colour.
+
 ## [1.0.0] - 2026-03-19
 
 ### Added
