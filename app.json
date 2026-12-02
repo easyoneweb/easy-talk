@@ -37,6 +37,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/withAndroidSigning",
       "./plugins/withGifKeyboard",
       "expo-secure-store",
       "expo-sqlite",
